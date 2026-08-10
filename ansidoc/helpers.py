@@ -25,8 +25,8 @@ def load_yml_files(dpath, verbose):
 
     All top level values are expected to be keys.
     """
+    content = {}
     if os.path.isdir(dpath):
-        content = {}
         for f in get_filenames(dpath, '*.yml'):
             content = {**content, **load_yml_file(os.path.join(dpath, f), verbose)}
     return content

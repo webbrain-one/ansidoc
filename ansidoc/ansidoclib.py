@@ -110,8 +110,8 @@ class Ansidoc():
         """
         # loop over multiple roles
         if os.path.basename(self.dirpath) == 'roles':
-            exclude_list = self.opts.get('exclude', [])
-            if len(exclude_list) > 0:
+            exclude_list = self.opts.get('exclude') or []
+            if exclude_list:
                 exclude_list = exclude_list.split(',')
             for role in os.listdir(self.dirpath):
                 if role not in exclude_list:
